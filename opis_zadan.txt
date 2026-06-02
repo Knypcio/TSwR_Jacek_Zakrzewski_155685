@@ -1,0 +1,36 @@
+Opis wykonanych zadań
+
+Zadanie 1 - Feedback Linearization Controller
+
+W pierwszym zadaniu zaimplementowałem model manipulatora 2DoF. Dodałem macierz bezwładności M(q) oraz macierz C(q, q_dot), zgodnie z równaniami z instrukcji.
+
+Następnie zrobiłem regulator Feedback Linearization Controller. Regulator liczy momenty sterujące na podstawie modelu manipulatora i trajektorii zadanej. Dodałem też człon PD, żeby poprawić śledzenie trajektorii.
+
+Zaimplementowałem generator trajektorii Poly3, który prowadzi manipulator z pozycji początkowej do zadanej. Na wykresach sprawdziłem pozycje q1 i q2, sygnały sterujące oraz błąd śledzenia. Sprawdziłem też wpływ dodatkowej masy na końcówce manipulatora. Po dodaniu masy błąd śledzenia wzrósł, ale po dobraniu Kp i Kd udało się poprawić działanie regulatora.
+
+
+Zadanie 2 - MMAC
+
+W drugim zadaniu zaimplementowałem regulator MMAC, czyli Multi-Model Adaptive Control.
+
+Dodałem trzy modele manipulatora z różnymi wartościami masy i promienia obiektu na końcówce. Regulator porównuje zachowanie modeli z rzeczywistym obiektem i wybiera ten model, który ma najmniejszy błąd predykcji.
+
+Do sterowania dalej używany jest FLC, ale z aktualnie wybranym modelem. Dodałem też wykres pokazujący, który model był wybierany w czasie symulacji.
+
+Na wynikach widać, że regulator przełącza się między modelami i mimo zmian obiektu dalej śledzi trajektorię. W sygnale sterowania widać skoki, które wynikają z przełączania modeli.
+
+
+Zadanie 3 - ADRC, ESO i ADRC + FLC
+
+W trzecim zadaniu zaimplementowałem ESO, czyli Extended State Observer. Obserwator estymuje pozycję, prędkość oraz zakłócenie.
+
+Następnie zrobiłem regulator ADRC dla dwóch przegubów osobno. Regulator korzysta z estymowanego zakłócenia i dzięki temu lepiej radzi sobie z niedokładnym modelem.
+
+Sprawdziłem też działanie regulatora bez kompensacji zakłócenia. Po wyłączeniu tej części błąd śledzenia był większy, więc widać, że ADRC działa lepiej niż zwykły regulator PD.
+
+Na końcu zaimplementowałem połączenie ADRC + FLC. W tej wersji używany jest model manipulatora oraz estymacja zakłóceń z ESO. Ten wariant dał najlepsze wyniki, bo błąd śledzenia był bardzo mały, a trajektoria była dobrze odwzorowana.
+
+
+Podsumowanie
+
+Wszystkie trzy zadania zostały wykonane. Najpierw zaimplementowałem klasyczne sterowanie FLC, potem regulator adaptacyjny MMAC, a na końcu ADRC i ADRC + FLC. Najlepsze wyniki dało połączenie ADRC + FLC, ponieważ wykorzystuje model manipulatora i dodatkowo kompensuje zakłócenia.
